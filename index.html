@@ -422,6 +422,20 @@ tr.subrow td { background: #faf8f7; padding: 8px 10px 12px; cursor: default; }
 .coin { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 0 6px; border-radius: 999px; margin-right: 3px; line-height: 1.6; }
 .coin.y { background: var(--pos-t); color: var(--pos); } .coin.n { background: #ebe8e7; color: var(--ink-3); }
 .hero-stats b { font-size: 17px; }
+.intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr); gap: 28px; align-items: center; background: linear-gradient(135deg, #f1f8ec 0%, #ffffff 60%); }
+.intro h2 { font-size: 18px; margin: 0 0 8px; letter-spacing: -.01em; color: var(--brand); }
+.intro p { margin: 0 0 10px; color: var(--ink-2); font-size: 14px; text-wrap: pretty; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip { background: var(--sheet); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 12px; color: var(--ink-2); }
+.chip b { color: var(--pos); font-size: 14px; margin-right: 4px; }
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; position: relative; }
+.flow .st { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 10px 12px; text-align: center; position: relative; box-shadow: 0 1px 2px rgba(16,38,31,.05); }
+.flow .st:not(:last-child)::after { content: ""; position: absolute; right: -9px; top: 38px; width: 8px; height: 8px; border-top: 2px solid var(--pos-m); border-right: 2px solid var(--pos-m); transform: rotate(45deg); }
+.flow .n { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); background: var(--pos); color: #fff; font-size: 11px; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; }
+.flow svg { width: 44px; height: 44px; margin: 6px auto 6px; display: block; fill: none; stroke: var(--brand); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.flow b { display: block; font-size: 13px; color: var(--ink); } .flow span { display: block; font-size: 11.5px; color: var(--ink-3); margin-top: 2px; line-height: 1.35; }
+@media (max-width: 900px) { .intro { grid-template-columns: minmax(0,1fr); } .flow { grid-template-columns: repeat(2, minmax(0,1fr)); } .flow .st::after { display: none; } }
+
 </style>
 </head>
 <body>
@@ -447,6 +461,21 @@ tr.subrow td { background: #faf8f7; padding: 8px 10px 12px; cursor: default; }
 </header>
 
 <div class="page">
+  <section class="card intro" aria-labelledby="in-title">
+    <div>
+      <h2 id="in-title">What does this tool do?</h2>
+      <p>Co-infections with three pathogens at once (for example HIV-1, <i>Rhodococcus equi</i> and <i>Mycobacterium tuberculosis</i>) are hard to treat. This tool estimates how likely it is that a <b>single compound is active against all three</b>, using the IFPTML approach: information fusion of ChEMBL assays, perturbation operators of LogP and PSA, and machine learning.</p>
+      <p>Pick a compound and three pathogens, or scan the whole database to find the best candidates and the most promising triples.</p>
+      <div class="chips"><span class="chip"><b>358,008</b>cases</span><span class="chip"><b>154,991</b>compounds</span><span class="chip"><b>2,191</b>organism triples</span><span class="chip"><b>3</b>models</span></div>
+    </div>
+    <div class="flow">
+      <div class="st"><i class="n">1</i><svg viewBox="0 0 44 44"><circle cx="14" cy="14" r="5"/><circle cx="30" cy="14" r="5"/><circle cx="22" cy="30" r="5"/><path d="M18 17l3 8M27 17l-3 8M19 14h6"/></svg><b>Compound</b><span>ChEMBL id, name or your own LogP and PSA</span></div>
+      <div class="st"><i class="n">2</i><svg viewBox="0 0 44 44"><path d="M22 6l14 24H8z"/><circle cx="22" cy="6" r="3"/><circle cx="8" cy="30" r="3"/><circle cx="36" cy="30" r="3"/></svg><b>Three pathogens</b><span>Organism, assay conditions, activity and data quality</span></div>
+      <div class="st"><i class="n">3</i><svg viewBox="0 0 44 44"><path d="M6 36V8"/><path d="M6 36h32"/><path d="M10 30c6-2 6-10 12-12s9-6 14-8"/><rect x="26" y="24" width="4" height="12"/><rect x="33" y="18" width="4" height="18"/></svg><b>LDA · ANN · RF</b><span>Three models evaluated in your browser</span></div>
+      <div class="st"><i class="n">4</i><svg viewBox="0 0 44 44"><rect x="6" y="6" width="9" height="9" rx="2"/><rect x="17" y="6" width="9" height="9" rx="2"/><rect x="28" y="6" width="9" height="9" rx="2"/><rect x="6" y="17" width="9" height="9" rx="2"/><rect x="17" y="17" width="9" height="9" rx="2"/><rect x="28" y="17" width="9" height="9" rx="2"/><path d="M8 33h28M8 38h18"/></svg><b>Probability</b><span>Class 0 / 1, heat map and ranking of candidates</span></div>
+    </div>
+  </section>
+
   <div class="models-bar">
     <b>Model</b>
     <div class="seg" id="model-seg" role="tablist">
