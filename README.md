@@ -26,17 +26,17 @@ Co-infections with three pathogens (for example HIV-1, *Rhodococcus equi* and *M
 
 | | Step | What you do |
 |---|---|---|
-| 1️⃣ | **Compound** | Pick one from the list, type a ChEMBL id, or enter your own LogP and PSA |
+| 1️⃣ | **Compound** | Open the A–Z list of the 1,451 named compounds, type any ChEMBL id (154,991 available), or enter your own LogP and PSA. Optionally use a different compound for each pathogen |
 | 2️⃣ | **Three pathogens** | Choose organism, assay conditions, activity type and data quality for each |
 | 3️⃣ | **Model** | Switch between LDA, ANN and RF |
 | 4️⃣ | **Read the result** | Probability, class 0/1, what pushes the prediction, what-if maps |
 
 ## 🗺️ Scanning and heat map
 
-* **Scan all compounds** – ranks the 154,991 compounds of the database for your three pathogens.
-* **Scan all triples** – ranks the 2,191 organism triples for your compound.
+* **Scan all compounds** – ranks the 154,991 compounds of the database for your three pathogens, with a histogram of the predicted probability (linear scale, 50 % threshold marked).
+* **Scan all triples** – ranks the organism triples for your compound. Only triples with at least 10 recorded cases are drawn by default (adjustable with *min. cases*), because triples with 1–2 cases give unreliable 100 % values.
 
-The colour is the predicted probability on a fixed scale: 🟥 0 % → 🟧 25 % → 🟨 50 % → 🟩 75 % → 🟢 100 %.
+The colour is the predicted probability on a fixed scale, the same in every chart: 🟥 0 % → 🟧 25 % → 🟨 50 % → 🟩 75 % → 🟢 100 %. Squares are sorted from the highest to the lowest probability.
 
 <div align="center"><img src="docs/heatmap.png" alt="Heat map of organism triples" width="820"></div>
 
@@ -48,7 +48,9 @@ The colour is the predicted probability on a fixed scale: 🟥 0 % → 🟧 25 %
 | **ANN** | 13 – 16 – 8 – 1 | 94.0 % | 82.3 % | 0.936 |
 | **RF** | 100 trees | 73.5 % | 87.2 % | 0.927 |
 
-Validation subset: 89,525 cases (2,348 positives). Coefficients, weight matrices and confusion matrices are in the **Equations and matrices** section of the web.
+Validation subset: 89,525 cases (2,348 positives). Coefficients, weight matrices and confusion matrices are in the **Equations and matrices** section of the web, with a JSON download for each model.
+
+> The reference function f(ref) carries most of the information (AUC 0.898 on its own). Only 106 of the 2,191 organism triples have any positive case, so most triples score low whatever the compound.
 
 ## 📚 Background
 
